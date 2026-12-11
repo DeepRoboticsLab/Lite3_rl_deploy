@@ -24,6 +24,7 @@ cmake .. -DBUILD_PLATFORM=x86 -DBUILD_SIM=ON -DSEND_REMOTE=OFF
 # Explanation
 # -DBUILD_PLATFORM：device platform，Ubuntu is x86，quadruped is arm
 # -DBUILD_SIM：whether or not to use simulatior, if deployed on real robots, set to OFF 
+# on an aarch64 host, -DBUILD_PLATFORM=arm -DBUILD_SIM=ON builds and runs the simulation natively
 make -j
 ```
 
@@ -102,6 +103,7 @@ cmake .. -DBUILD_PLATFORM=arm -DBUILD_SIM=OFF -DSEND_REMOTE=OFF
 # Explanation
 # -DBUILD_PLATFORM：device platform，Ubuntu is x86，quadruped is arm
 # -DBUILD_SIM：whether or not to use simulatior, if deployed on real robots, set to OFF 
+# on an x86_64 host this cross-compiles the real-robot build; on an aarch64 host it builds natively (add -DBUILD_SIM=ON for simulation)
 make -j
 ./rl_deploy
 ```

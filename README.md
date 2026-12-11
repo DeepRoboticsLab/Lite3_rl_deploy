@@ -22,6 +22,7 @@ cmake .. -DBUILD_PLATFORM=x86 -DBUILD_SIM=ON -DSEND_REMOTE=OFF
 # 指令解释
 # -DBUILD_PLATFORM：电脑平台，Ubuntu为x86，机器狗运动主机为arm
 # -DBUILD_SIM：是否使用仿真器，如果在实机上部署设为OFF 
+# 在aarch64主机上可用 -DBUILD_PLATFORM=arm -DBUILD_SIM=ON 原生编译并运行仿真
 make -j
 ```
 
@@ -99,6 +100,7 @@ cmake .. -DBUILD_PLATFORM=arm -DBUILD_SIM=OFF -DSEND_REMOTE=OFF
 # 指令解释
 # -DBUILD_PLATFORM：电脑平台，Ubuntu为x86，机器狗运动主机为arm
 # -DBUILD_SIM：是否使用仿真器，如果在实机上部署设为OFF 
+# x86_64主机上此配置为交叉编译真机部署；aarch64主机上为原生编译，加 -DBUILD_SIM=ON 可运行仿真
 make -j 
 ./rl_deploy
 ```
