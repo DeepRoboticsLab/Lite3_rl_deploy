@@ -20,9 +20,15 @@ option(USE_MJCPP "Use Mujoco C++" OFF)
 
 if (BUILD_PLATFORM STREQUAL arm)
   message("this is arm platform")
-  set(BUILD_SIM OFF)
-  set(CMAKE_C_COMPILER "aarch64-linux-gnu-gcc")
-  set(CMAKE_CXX_COMPILER "aarch64-linux-gnu-g++") 
+  if(CMAKE_HOST_SYSTEM_PROCESSOR MATCHES "x86_64")
+    # Cross-compiling the real-robot build from an x86_64 host: no
+    # simulator, and the aarch64 GNU toolchain must be provided.
+    set(BUILD_SIM OFF)
+    set(CMAKE_C_COMPILER "aarch64-linux-gnu-gcc")
+    set(CMAKE_CXX_COMPILER "aarch64-linux-gnu-g++")
+  endif()
+  # On an aarch64 host the build stays native and BUILD_SIM keeps its
+  # requested value, so the simulator also runs on arm64 machines.
 else()
   message("this is x86 platform")
 endif()
